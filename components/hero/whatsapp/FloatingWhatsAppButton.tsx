@@ -5,7 +5,7 @@ interface FloatingWhatsAppButtonProps {
   onClick?: () => void;
 }
 
-const WIDGET_SRC = "https://atendimento.sanwesllen.dev.br/chat-widget.js";
+const WIDGET_SRC = "https://omnicenter.fortlinkfibra.com.br/chat-widget.js";
 
 export default function FloatingWhatsAppButton({}: FloatingWhatsAppButtonProps) {
   useEffect(() => {
@@ -16,7 +16,7 @@ export default function FloatingWhatsAppButton({}: FloatingWhatsAppButtonProps) 
     const script = document.createElement("script");
     script.src = WIDGET_SRC;
     script.async = true;
-    script.dataset.canal = "cmuzu5bt5000001pcxjfg8wyg";
+    script.dataset.canal = "cmvjwvwl7001401qsh5sxwnuz";
     script.dataset.cor = "#16A34A";
     script.dataset.corTexto = "#FFFFFF";
     script.dataset.titulo = "Atendimento";
