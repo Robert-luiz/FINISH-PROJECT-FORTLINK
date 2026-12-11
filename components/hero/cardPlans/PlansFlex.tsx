@@ -1,11 +1,8 @@
 "use client";
 import PlanCard from "./PlanCard";
+import { PLANS } from "./plans";
 
-export default function PlansFlex({
-  onSelectPlan,
-}: {
-  onSelectPlan?: (plan: string) => void;
-}) {
+export default function PlansFlex() {
   return (
      <div
       className="
@@ -15,38 +12,16 @@ export default function PlansFlex({
         gap-6
       "
     >
-      <PlanCard
-        title="Plano Essencial"
-        speed="300 Mega"
-        price="79,90"
-        delay={0.1}
-        onSelect={() => onSelectPlan?.("300")}
-      />
-
-      <PlanCard
-        title="Plano Avançado"
-        speed="600 Mega"
-        price="99,90"
-        highlight
-        delay={0.2}
-        onSelect={() => onSelectPlan?.("600")}
-      />
-
-      <PlanCard
-        title="Plano Ultra"
-        speed="1000 Mega"
-        price="129,90"
-        delay={0.3}
-        onSelect={() => onSelectPlan?.("1000")}
-      />
-
-      <PlanCard
-        title="Plano Completo"
-        speed="1000 Mega + TV"
-        price="169,90"
-        delay={0.4}
-        onSelect={() => onSelectPlan?.("1000+tv")}
-      />
+      {PLANS.map((plan, index) => (
+        <PlanCard
+          key={plan.id}
+          title={plan.title}
+          speed={plan.speed}
+          price={plan.price}
+          highlight={plan.highlight}
+          delay={0.1 * (index + 1)}
+        />
+      ))}
     </div>
   );
 }

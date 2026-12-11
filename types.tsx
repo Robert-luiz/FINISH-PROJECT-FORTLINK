@@ -1,21 +1,13 @@
+// O valor de cada modo também é usado na URL (ex.: /#planos)
 export enum AppMode {
-  CHAT = 'CHAT',
-  ANALYZE = 'ANALYZE',
-  RESEARCH = 'RESEARCH',
-  SETTINGS = 'SETTINGS',
-  SPECIAL = "SPECIAL"
-}
-
-export interface Message {
-  role: 'user' | 'assistant';
-  content: string;
-  timestamp: number;
-  sources?: Array<{ title: string; uri: string }>;
+  HOME = "inicio",
+  PLANS = "planos",
+  BEST_PLAN = "melhor-plano",
+  ABOUT = "sobre",
 }
 
 export interface MenuItem {
   id: AppMode;
   label: string;
   icon: string;
-  description: string;
 }

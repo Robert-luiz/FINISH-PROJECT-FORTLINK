@@ -1,14 +1,8 @@
 "use client";
 import FadeUp from "@/components/motion/FadeUp";
-import { LINK_CENTRAL, WEBCHAT_HOST } from "../whatsapp/constants/constantWhatsapp";
+import { WEBCHAT_URL } from "../whatsapp/constants/constantWhatsapp";
 
-interface InitialContentProps {
-  onContractClick: () => void;
-}
-
-export default function InitialContent({
-  onContractClick,
-}: InitialContentProps) {
+export default function InitialContent() {
   return (
     <div className="flex flex-col relative w-full md:w-100 lg:w-125 xl:w-150 gap-5">
       {/* Headline */}
@@ -32,9 +26,9 @@ export default function InitialContent({
       <FadeUp delay={0.2}>
         <div className="mt-5 sm:mt-6 flex flex-col md:flex-row sm:items-center gap-3">
           <a
-            href={WEBCHAT_HOST}
+            href={WEBCHAT_URL}
             target="_blank"
-            onClick={onContractClick}
+            rel="noopener noreferrer"
             className="w-full md:w-auto flex items-center justify-center rounded-xl px-5 py-3 sm:px-6 bg-[#05de31] text-black text-sm sm:text-base font-semibold tracking-wide transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(74,222,128,0.6)] focus:outline-none"
           >
             Contratar agora

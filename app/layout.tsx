@@ -14,7 +14,23 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Fortlink Fibra",
-  description: "Fortlink Fibra",
+  description:
+    "Internet em fibra óptica em Itanhaém - SP. Planos de 300 Mega a 1000 Mega + TV, instalação gratuita e suporte humanizado.",
+  keywords: [
+    "Fortlink",
+    "internet fibra óptica",
+    "provedor de internet",
+    "Itanhaém",
+    "internet Itanhaém",
+  ],
+  openGraph: {
+    title: "Fortlink Fibra",
+    description:
+      "Internet em fibra óptica em Itanhaém - SP, com estabilidade real e suporte humanizado.",
+    siteName: "Fortlink Fibra",
+    locale: "pt_BR",
+    type: "website",
+  },
 
   applicationName: "Fortlink",
 

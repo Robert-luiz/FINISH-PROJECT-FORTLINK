@@ -1,60 +1,57 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import OrbitalMenu, { MENU_ITEMS } from "./OrbitalMenu";
-import { AppMode, Message } from "@/types";
+import { AppMode } from "@/types";
 import HeroContent from "./HeroContent";
 import FloatingWhatsAppButton from "./whatsapp/FloatingWhatsAppButton";
-import Modal from "./whatsapp/modal/Modal";
-import PreRegistrationForm from "./whatsapp/preRegistration/PreRegistrationForm";
-import {
-  LINK_CENTRAL,
-  WHATSAPP_LINK,
-} from "./whatsapp/constants/constantWhatsapp";
+import { LINK_CENTRAL } from "./whatsapp/constants/constantWhatsapp";
 
 import { AnimatePresence, motion } from "framer-motion";
 
+// A aba ativa fica na URL (ex.: /#planos): permite compartilhar o link
+// de uma aba e faz o botão "voltar" do navegador funcionar.
+const MODES = Object.values(AppMode) as string[];
+
+const getModeFromHash = (): AppMode => {
+  const hash = window.location.hash.slice(1);
+  return MODES.includes(hash) ? (hash as AppMode) : AppMode.HOME;
+};
+
+const subscribeToHash = (onChange: () => void) => {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+};
+
+const setModeInHash = (mode: AppMode) => {
+  if (mode === getModeFromHash()) return;
+
+  if (mode === AppMode.HOME) {
+    // Início usa a URL limpa, sem "#"
+    history.pushState(null, "", window.location.pathname + window.location.search);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  } else {
+    window.location.hash = mode;
+  }
+};
+
 const Hero = () => {
-  const [activeMode, setActiveMode] = useState<AppMode>(AppMode.SETTINGS);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      role: "assistant",
-      content: "Orbital Nexus operational. Awaiting command parameters...",
-      timestamp: Date.now(),
-    },
-  ]);
-  const [inputValue, setInputValue] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
-  const chatEndRef = useRef<HTMLDivElement>(null);
+  const activeMode = useSyncExternalStore(
+    subscribeToHash,
+    getModeFromHash,
+    () => AppMode.HOME,
+  );
 
   const [showMoreInfo, setShowMoreInfo] = useState(true);
-  const moreInfoRef = useRef<HTMLDivElement>(null);
   const handleMoreInfo = () => {
-    window.scrollTo({
-      top: window.innerHeight,
+    // Desce uma "tela" a partir de onde o usuário está
+    window.scrollBy({
+      top: window.innerHeight * 0.8,
       behavior: "smooth",
     });
   };
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const onContractClick = () => {
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setSelectedPlan(undefined);
-  };
-
-  const scrollToBottom = () => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages, isTyping]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,36 +66,18 @@ const Hero = () => {
     handleScroll();
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    // Recalcula quando a altura da página muda (troca de aba, imagens carregando)
+    const resizeObserver = new ResizeObserver(handleScroll);
+    resizeObserver.observe(document.body);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      resizeObserver.disconnect();
     };
   }, []);
-
-  const handleSend = async () => {
-    if (!inputValue.trim()) return;
-
-    const userMessage: Message = {
-      role: "user",
-      content: inputValue,
-      timestamp: Date.now(),
-    };
-
-    setMessages((prev: any) => [...prev, userMessage]);
-    setInputValue("");
-    setIsTyping(true);
-
-    const useSearch = activeMode === AppMode.RESEARCH;
-  };
-
-  const [selectedPlan, setSelectedPlan] = useState<string | undefined>(
-    undefined,
-  );
-
-  const handleSelectPlan = (plan: string) => {
-    setSelectedPlan(plan);
-    setIsModalOpen(true);
-  };
 
   return (
     <div className="flex flex-col min-h-screen w-full bg-[#050816] text-slate-100 font-mono relative overflow-y-auto overflow-x-hidden">
@@ -117,7 +96,7 @@ const Hero = () => {
             <img
               className="w-48 md:w-60 lg:w-92"
               src="./logo-fortlink.png"
-              alt=""
+              alt="Fortlink Fibra"
             />
             <button
               className="md:hidden fixed top-5 right-5 z-50 p-2.5 text-[#05de31] bg-[#050816]/80 backdrop-blur-md border border-[#05de31]/30 hover:bg-[#05de31]/10 rounded-xl transition-all duration-300"
@@ -222,16 +201,12 @@ const Hero = () => {
             </a>
           </div>
         </header>
-        <HeroContent
-          activeMode={activeMode}
-          onContractClick={onContractClick}
-          onSelectPlan={handleSelectPlan}
-        />
+        <HeroContent activeMode={activeMode} />
       </main>
 
-      <OrbitalMenu activeMode={activeMode} onModeChange={setActiveMode} />
+      <OrbitalMenu activeMode={activeMode} onModeChange={setModeInHash} />
 
-      <FloatingWhatsAppButton onClick={() => setIsModalOpen(true)} />
+      <FloatingWhatsAppButton />
 
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-50 bg-[#090a19]/95 backdrop-blur-md flex flex-col items-center justify-center gap-8 md:hidden animate-in fade-in duration-200">
@@ -260,7 +235,7 @@ const Hero = () => {
             <button
               key={item.id}
               onClick={() => {
-                setActiveMode(item.id);
+                setModeInHash(item.id);
                 setIsMobileMenuOpen(false);
               }}
               className={`text-2xl font-bold uppercase tracking-wider transition-all duration-300 flex items-center gap-3

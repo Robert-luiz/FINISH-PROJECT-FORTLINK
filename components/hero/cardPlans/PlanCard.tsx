@@ -1,6 +1,6 @@
 "use client";
 import FadeUp from "@/components/motion/FadeUp";
-import { WEBCHAT_HOST } from "../whatsapp/constants/constantWhatsapp";
+import { WEBCHAT_URL } from "../whatsapp/constants/constantWhatsapp";
 
 interface PlanCardProps {
   title: string;
@@ -8,7 +8,6 @@ interface PlanCardProps {
   price: string;
   highlight?: boolean;
   delay?: number;
-  onSelect?: () => void;
 }
 
 export default function PlanCard({
@@ -17,7 +16,6 @@ export default function PlanCard({
   price,
   highlight = false,
   delay = 0,
-  onSelect,
 }: PlanCardProps) {
   return (
     <FadeUp delay={delay} className="lg:w-[calc(50%-0.75rem)]">
@@ -56,9 +54,9 @@ export default function PlanCard({
 
         {/* CTA */}
         <a
-          href={WEBCHAT_HOST}
+          href={WEBCHAT_URL}
           target="_blank"
-          onClick={onSelect}
+          rel="noopener noreferrer"
           className={`
           w-full mt-auto py-3 text-center rounded-xl font-semibold
           transition-all duration-300

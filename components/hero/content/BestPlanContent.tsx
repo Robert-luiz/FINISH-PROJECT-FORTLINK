@@ -1,12 +1,13 @@
 "use client";
 import React from "react";
 import FadeUp from "@/components/motion/FadeUp";
+import { BEST_PLAN_ID, PLANS } from "../cardPlans/plans";
+import { WEBCHAT_URL } from "../whatsapp/constants/constantWhatsapp";
 
-interface BestPlanContentProps {
-  onSelectPlan?: (plan: string) => void;
-}
+const bestPlan = PLANS.find((plan) => plan.id === BEST_PLAN_ID)!;
+const [priceReais, priceCents] = bestPlan.price.split(",");
 
-export default function BestPlanContent({ onSelectPlan }: BestPlanContentProps) {
+export default function BestPlanContent() {
   return (
     <FadeUp className="w-full max-w-md xl:max-w-full mx-auto">
       <div className="
@@ -38,8 +39,8 @@ export default function BestPlanContent({ onSelectPlan }: BestPlanContentProps) 
 
         <div className="flex items-end gap-1 mb-8">
           <span className="text-gray-400 text-base">R$</span>
-          <span className="text-5xl font-bold text-white">169</span>
-          <span className="text-xl font-semibold text-white">,90</span>
+          <span className="text-5xl font-bold text-white">{priceReais}</span>
+          <span className="text-xl font-semibold text-white">,{priceCents}</span>
           <span className="text-gray-500 text-sm ml-1">/mês</span>
         </div>
 
@@ -63,7 +64,8 @@ export default function BestPlanContent({ onSelectPlan }: BestPlanContentProps) 
         </ul>
 
         <button
-          onClick={() => onSelectPlan?.("1000+tv")}
+          type="button"
+          onClick={() => window.open(WEBCHAT_URL, "_blank", "noopener,noreferrer")}
           className="
             mt-auto
             w-full

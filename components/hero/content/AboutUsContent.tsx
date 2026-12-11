@@ -117,7 +117,7 @@ const TEAM = [
       {
         name: "ALEXANDRE",
         role: "",
-        photo: "/AlexandreAlves.JPG",
+        photo: "/AlexandreAlves.webp",
       },
     ],
   },
@@ -142,7 +142,7 @@ const TEAM = [
       {
         name: "LEANDRO",
         role: "Supervisor",
-        photo: "/Leandro.JPG",
+        photo: "/Leandro.webp",
       },
     ],
   },
@@ -171,12 +171,12 @@ const TEAM = [
       {
         name: "WESLLEN",
         role: "Líder Suporte Técnico",
-        photo: "/Wesllen.JPG",
+        photo: "/Wesllen.webp",
       },
       {
         name: "BARBARA",
         role: "Líder Comercial",
-        photo: "/Barbara.JPG",
+        photo: "/Barbara.webp",
       },
     ],
   },
@@ -202,17 +202,17 @@ const TEAM = [
       {
         name: "ALESSANDRA",
         role: "Atendente Comercial",
-        photo: "/Alessandra.JPG",
+        photo: "/Alessandra.webp",
       },
       {
         name: "ANDREZA",
         role: "Atendente Comercial",
-        photo: "/Andreza.JPG",
+        photo: "/Andreza.webp",
       },
       {
         name: "GRACY",
         role: "Atendente Comercial",
-        photo: "/Gracy.JPG",
+        photo: "/Gracy.webp",
       },
     ],
   },
@@ -235,17 +235,17 @@ const TEAM = [
       {
         name: "ROBERT",
         role: "Atendente de Suporte",
-        photo: "/Robert.JPG",
+        photo: "/Robert.webp",
       },
       {
         name: "JIM",
         role: "Atendente de Suporte",
-        photo: "/Jim.JPG",
+        photo: "/Jim.webp",
       },
       {
         name: "VITORIA",
         role: "Atendente de Suporte",
-        photo: "/Vitoria.JPG",
+        photo: "/Vitoria.webp",
       },
     ],
   },
@@ -272,32 +272,32 @@ const TEAM = [
       {
         name: "DOUGLAS",
         role: "Técnico de Rede",
-        photo: "/Douglas.JPG",
+        photo: "/Douglas.webp",
       },
       {
         name: "LUCAS SANTOS",
         role: "Técnico de Rede",
-        photo: "/Lucas.JPG",
+        photo: "/Lucas.webp",
       },
       {
         name: "EVERTON",
         role: "Técnico de Fibra Óptica",
-        photo: "/Everton.JPG",
+        photo: "/Everton.webp",
       },
       {
         name: "LUCAS ALMEIDA",
         role: "Técnico de Fibra Óptica",
-        photo: "/LucasAlmeida.JPG",
+        photo: "/LucasAlmeida.webp",
       },
       {
         name: "EDUARDO",
         role: "Técnico de Fibra Óptica",
-        photo: "/Eduardo.JPG",
+        photo: "/Eduardo.webp",
       },
       {
         name: "JONATAS",
         role: "Técnico de Fibra Óptica",
-        photo: "/Jonatas.JPG",
+        photo: "/Jonatas.webp",
       },
     ],
   },
@@ -323,7 +323,7 @@ const TEAM = [
       {
         name: "JUSLEY",
         role: "Responsável pelo Estoque",
-        photo: "/Jusley.JPG",
+        photo: "/Jusley.webp",
       },
     ],
   },
@@ -444,7 +444,7 @@ export default function AboutUsContent() {
             </div>
           </div>
 
-          <div className="relative rounded-2xl border border-white/10 bg-white/3 backdrop-blur-md p-2 desktop:p-6 overflow-hidden oder-1 desktop:order-2">
+          <div className="relative rounded-2xl border border-white/10 bg-white/3 backdrop-blur-md p-2 desktop:p-6 overflow-hidden order-1 desktop:order-2">
             <div className="absolute -right-20 -top-20 w-48 h-48 rounded-full bg-[#05de31]/10 blur-3xl pointer-events-none" />
 
             <div className="relative flex items-center gap-3 mb-7">
@@ -908,6 +908,8 @@ export default function AboutUsContent() {
                           <img
                             src={employee.photo}
                             alt={employee.name}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover grayscale-20 transition-all duration-500 group-hover/card:scale-105 group-hover/card:grayscale-0"
                           />
 
