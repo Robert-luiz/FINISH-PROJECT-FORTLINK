@@ -243,9 +243,9 @@ const TEAM = [
         photo: "/Robert.webp",
       },
       {
+        // Sem foto: exibe a inicial no lugar
         name: "JIM",
         role: "Atendente de Suporte",
-        photo: "/Jim.webp",
       },
       {
         name: "VITORIA",
