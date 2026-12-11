@@ -214,6 +214,11 @@ const TEAM = [
         role: "Atendente Comercial",
         photo: "/Gracy.webp",
       },
+      {
+        // Sem foto por enquanto: exibe a inicial no lugar
+        name: "KAREN",
+        role: "Atendente Comercial",
+      },
     ],
   },
   {
@@ -280,19 +285,9 @@ const TEAM = [
         photo: "/Lucas.webp",
       },
       {
-        name: "EVERTON",
-        role: "Técnico de Fibra Óptica",
-        photo: "/Everton.webp",
-      },
-      {
         name: "LUCAS ALMEIDA",
         role: "Técnico de Fibra Óptica",
         photo: "/LucasAlmeida.webp",
-      },
-      {
-        name: "EDUARDO",
-        role: "Técnico de Fibra Óptica",
-        photo: "/Eduardo.webp",
       },
       {
         name: "JONATAS",
@@ -905,13 +900,23 @@ export default function AboutUsContent() {
                               : "w-32 desktop:max-w-36 mx-auto"
                           }`}
                         >
-                          <img
-                            src={employee.photo}
-                            alt={employee.name}
-                            loading="lazy"
-                            decoding="async"
-                            className="h-full w-full object-cover grayscale-20 transition-all duration-500 group-hover/card:scale-105 group-hover/card:grayscale-0"
-                          />
+                          {employee.photo ? (
+                            <img
+                              src={employee.photo}
+                              alt={employee.name}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover grayscale-20 transition-all duration-500 group-hover/card:scale-105 group-hover/card:grayscale-0"
+                            />
+                          ) : (
+                            <div
+                              role="img"
+                              aria-label={employee.name}
+                              className="flex h-full w-full items-center justify-center bg-[#05de31]/10 text-4xl font-bold text-[#05de31]"
+                            >
+                              {employee.name.charAt(0)}
+                            </div>
+                          )}
 
                           <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent opacity-70" />
 
